@@ -1,0 +1,143 @@
+\documentclass[a4paper,skipsamekey,10pt,english]{curve}
+% Uncomment to enable Chinese; needs XeLaTeX
+% \usepackage{ctex}
+
+% Default biblatex style used for the publication list
+\PassOptionsToPackage{style=ieee,sorting=ydnt,uniquename=init,defernumbers=true}{biblatex}
+
+% Most commands and style definitions are in settings.sty.
+\usepackage{settings}
+\usepackage{academicons}
+\usepackage{tabularx} % For creating tables with columns that automatically expand to fill the width
+\usepackage{booktabs} % For professional-quality table rules
+
+% Custom URL styling for IEEE style
+\DefineBibliographyStrings{english}{url={\textsc{url}}}
+
+% Load BIB file
+\addbibresource{own-bib.bib}
+
+% Author name highlighting in publications
+\mynames{Zeghlache/Rachid}
+% Font configuration
+\ifxetexorluatex
+  \usepackage{fontspec}
+  \usepackage[p,osf,swashQ]{cochineal}
+  \usepackage[medium,bold]{cabin}
+  \usepackage[varqu,varl,scale=0.9]{zi4}
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage[p,osf,swashQ]{cochineal}
+  \usepackage{cabin}
+  \usepackage[varqu,varl,scale=0.9]{zi4}
+\fi
+
+% Color scheme - define before hyperref
+\definecolor{SwishLineColour}{HTML}{0066CC}
+\definecolor{MarkerColour}{HTML}{0066CC}
+\definecolor{HeadingColor}{HTML}{000066}
+\definecolor{LinkColor}{HTML}{0066CC}
+
+% hyperref is already loaded in settings.sty, so we configure it here
+\hypersetup{
+  colorlinks=true,
+  linkcolor=LinkColor,
+  urlcolor=LinkColor,
+  citecolor=LinkColor,
+  anchorcolor=LinkColor,
+  breaklinks=true
+}
+
+% Custom link command
+\newcommand{\MYhref}[3][LinkColor]{\href{#2}{\color{#1}{#3}}}
+
+% Packages for automatic publication counting
+\usepackage{totcount}
+\usepackage{refcount}
+
+% Register total counters for different publication types
+\regtotcounter{bibitem} % Total publications
+\newtotcounter{journalarticles}
+\newtotcounter{conferences}
+\newtotcounter{patents}
+\newtotcounter{preprints}
+\newtotcounter{books}
+
+% Custom bibliography counting commands executed for each entry
+\AtEveryBibitem{%
+  \ifentrytype{article}{\stepcounter{journalarticles}}{}%
+  \ifentrytype{inproceedings}{\stepcounter{conferences}}{}%
+  \ifentrytype{incollection}{\stepcounter{conferences}}{}%
+  \ifentrytype{patent}{\stepcounter{patents}}{}%
+  \ifentrytype{unpublished}{\stepcounter{preprints}}{}%
+  \ifentrytype{book}{\stepcounter{books}}{}%
+}
+
+% Enhanced command for displaying a single metric
+\newcommand{\metric}[2]{%
+  \begin{tabular}{@{}c@{}}%
+    \fontsize{18pt}{20pt}\selectfont\bfseries\color{HeadingColor}#1 \\[3pt]%
+    \small\scshape\color{gray!90!black}#2%
+  \end{tabular}%
+}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\sffamily\color{HeadingColor} Rachid Youven Zeghlache}
+
+\vspace{0.5em}
+\href{mailto:youven.z@gmail.com}{\faEnvelope[regular] youven.z@gmail.com} \quad
+\href{https://github.com/YouvenZ}{\faGithub\ GitHub} \quad
+\href{https://www.linkedin.com/in/rachid-youven-zeghlache-795816183/}{\faLinkedin\ LinkedIn} \quad
+\href{https://scholar.google.com/citations?user=iWgYuY0AAAAJ}{\faBook\ Google Scholar} \quad
+\href{https://youvenz.github.io/}{\faGlobe\ Website}
+\end{center}
+
+
+% AI Enhancement:
+Action: improve it
+Model: gpt-3.5-turbo
+Temperature: 0.1
+Max Tokens: 500
+Keep Original: Yes
+
+\begin{center}
+	\vspace{0.5em}
+	\href{mailto:youven.z0@gmail.com}{\faEnvelope[regular] youven.z0@gmail.com} \quad
+	\href{https://github.com/YouvenZ}{\faGithub\ GitHub} \quad
+	\href{https://www.linkedin.com/in/rachid-youven-zeghlache-795816183/}{\faLinkedin\ LinkedIn} \quad
+	\href{https://scholar.google.com/citations}{\faGoogle Scholar} \quad
+	\href{https://youvenz.github.io/}{\faGlobe\ Website}
+\end{center}
+
+
+
+This LaTeX code creates a centered list of clickable icons with corresponding links. Each line contains an icon followed by a text link. Here's a breakdown of the code:
+
+- The `center` environment is used to horizontally center the content.
+- `\\vspace{0.5em}` adds vertical space of 0.5em between the lines.
+- `\\href{URL}{text}` creates a clickable link with the specified URL and text.
+- `\\faEnvelope[regular]` displays an envelope icon.
+- `\\faGithub` displays a GitHub icon.
+- `\\faLinkedin` displays a LinkedIn icon.
+- `\\faGoogle Scholar` displays a Google Scholar icon.
+- `\\faGlobe` displays a globe icon.
+- The `\\quad` command adds horizontal space between the icons and text links.
+
+Overall, this code generates a visually appealing and informative contact information section with clickable icons for email, GitHub, LinkedIn, Google Scholar, and a personal website.
+
+	
+\vspace{1em}
+% Include metrics from separate file
+\input{metrics}
+
+\makerubrichead{Research Publications}
+
+% Print bibliography sections
+\nocite{*}
+\printbibliography[heading={subbibliography}, title={Preprints}, type=unpublished]
+\printbibliography[heading={subbibliography}, title={Journal Articles}, type=article]
+\printbibliography[heading={subbibliography}, title={Conference Proceedings}, type=inproceedings]
+\printbibliography[heading={subbibliography}, title={Patents}, type=patent]
+\printbibliography[heading={subbibliography}, title={Books}, type=book]
+\end{document}

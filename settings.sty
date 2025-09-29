@@ -1,0 +1,88 @@
+\RequirePackage{silence}
+\WarningsOff[longtable]
+\WarningsOff[array]
+
+% Font detection
+\usepackage{ifxetex,ifluatex}
+\newif\ifxetexorluatex
+\ifxetex
+  \xetexorluatextrue
+\else
+  \ifluatex
+    \xetexorluatextrue
+  \else
+    \xetexorluatexfalse
+  \fi
+\fi
+
+% Essential packages
+\RequirePackage{graphicx}
+\RequirePackage[hyphens]{url}
+\RequirePackage{babel}
+\RequirePackage[fixed]{fontawesome5}
+\RequirePackage[a4paper,nohead,nofoot,hmargin=2.25cm,vmargin=2cm]{geometry}
+\RequirePackage[dvipsnames,svgnames]{xcolor}
+\RequirePackage{tikz}
+
+% Bibliography packages
+\usepackage[maxbibnames=99]{biblatex}
+\RequirePackage{csquotes}
+
+% Circled numbers for bibliography
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+   \node[shape=circle,text=white,fill=MarkerColour!80!black,font=\sffamily\scriptsize\bfseries,inner sep=1pt,text height=1.35ex,minimum width=1.5em,text centered] (char) {#1};}}
+
+% Bibliography counter and formatting
+\newcounter{bibitem}
+\AtBeginBibliography{\setcounter{bibitem}{1}}
+\DeclareFieldFormat{labelnumberwidth}{\makebox[2.5em][l]{\circled{\thebibitem}}}
+\setlength{\biblabelsep}{0pt}
+\AtEveryBibitem{\stepcounter{bibitem}}
+\AtEveryBibitem{\iffieldundef{doi}{}{\clearfield{url}}}
+
+% Bibliography spacing
+\setlength{\bibitemsep}{1.5ex}
+\setlength{\bibhang}{2.5em}
+
+% Section headings
+\RequirePackage{xcolor}
+\newcommand{\makerubrichead}[1]{%
+  \vskip\baselineskip
+  \begin{tikzpicture}[baseline]
+    \shade[left color=black!20!SwishLineColour, right color=gray] rectangle (\textwidth,1.5pt);
+    \node[font={\Large\bfseries\sffamily},inner sep=0pt,anchor=south west,text depth=.5ex,text height=1.5ex] at (1pt,2pt) {#1};
+  \end{tikzpicture}
+  \vspace{5pt}
+}
+
+% Bibliography subheadings
+\defbibheading{subbibliography}{\vskip 3pt {\Large\bfseries\sffamily\hspace{3pt}#1}\par}
+
+% Author name highlighting
+\RequirePackage{pgffor}
+\newcommand{\mynames}[1]{\def\my@namelist{#1}}
+\newtoggle{boldname}
+\renewcommand*{\mkbibnamefamily}[1]{%
+  \global\togglefalse{boldname}%
+  \foreach \my@fname / \my@gname in \my@namelist {%
+    \ifboolexpr{ test {\ifdefstrequal{\namepartfamily}{\my@fname}}
+                 and
+                 test {\ifdefstrequal{\namepartgiven}{\my@gname}}}
+      {\global\toggletrue{boldname}}{}%
+  }%
+  \iftoggle{boldname}{\textbf{#1}}{#1}%
+}
+
+\renewcommand*{\mkbibnamegiven}[1]{%
+  \global\togglefalse{boldname}%
+  \foreach \my@fname / \my@gname in \my@namelist{%
+    \ifboolexpr{ test {\ifdefstrequal{\namepartfamily}{\my@fname}}
+                 and
+                 test {\ifdefstrequal{\namepartgiven}{\my@gname}}}
+      {\global\toggletrue{boldname}\breakforeach}{}%
+  }%
+  \iftoggle{boldname}{\textbf{#1}}{#1}%
+}
+
+% Hyperref (load last)
+\RequirePackage[colorlinks=true,allcolors=black,breaklinks=true]{hyperref}
