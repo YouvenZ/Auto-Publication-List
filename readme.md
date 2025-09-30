@@ -43,17 +43,6 @@ Note: `scholarly` may require additional setup depending on your environment/ver
 
 ## Configuration
 
-The pipeline reads a `config.json` path parameter but uses defaults if not provided. Default values in the script:
-
-```json
-{
-  "scholar_id": "iWgYuY0AAAAJ",
-  "citsig": "ACUpqDcAAAAAaNrFMrDIqdJBk4rvb84f0hKEDOg",
-  "output_bib": "own-bib.bib",
-  "metrics_file": "metrics.tex"
-}
-```
-
 To customize, create a `config.json` in the project root and update `scholar_id` and `citsig` (and output file names) accordingly. Example `config.json`:
 
 ```json
@@ -65,8 +54,16 @@ To customize, create a `config.json` in the project root and update `scholar_id`
 }
 ```
 
+You need to export all you citations in bibtex and export the ids from the URL
+
 - `scholar_id`: Google Scholar user id (the `user=` value from profile URL).
-- `citsig`: optional export signature sometimes required for the export URL.
+- `citsig`: optional export signature sometimes required for the export URL (the `citsig=` value from profile URL).
+
+
+For more detail look at the video here
+
+
+
 
 ---
 
