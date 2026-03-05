@@ -4,6 +4,20 @@ Simple pipeline to fetch Google Scholar metrics and export a bibliography file. 
 
 This repository contains a lightweight tool implemented in `pipeline_list_publication.py`.
 
+
+<div align="center">
+
+> 🎥 **[Watch the full tutorial here](#)** | ⭐ **Don't forget to subscribe!**
+
+<!-- Replace VIDEO_ID with your actual YouTube video ID -->
+[![Watch the Demo](https://img.youtube.com/vi/AAvMCd9k2nU/maxresdefault.jpg)](https://www.youtube.com/watch?v=AAvMCd9k2nU)
+
+*Click to watch the full tutorial on YouTube*
+
+</div>
+
+
+
 ---
 
 ## 🔎 What it does
